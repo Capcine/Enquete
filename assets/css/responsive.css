@@ -93,6 +93,20 @@
 	overflow-y: auto;
     }
 
+    /* Bibliographie, Webographie et Annexes : leurs règles de bureau (main.css)
+       utilisent un #id, plus prioritaire que la classe .chapitre ci-dessus.
+       On les remet donc ici explicitement, avec bottom: auto pour que la
+       fenêtre ne s'étire pas entre le haut et le bas de l'écran. */
+    #bibliographie,
+    #webographie,
+    #annexes{
+        left: 0;
+        right: 0;
+        bottom: auto;
+        width: auto;
+        top: 12vh;
+    }
+
     
     #start-menu img {
         width: 100%;

@@ -1,0 +1,289 @@
+/* IBM PLEX */
+
+@font-face{
+
+	font-family: "ibm-plex";
+	src: url("../fonts/mono/ibm-plex/IBMPlexMono-Regular.ttf");
+}
+
+@font-face{
+
+	font-family: "ibm-plex-italic";
+	src: url("../fonts/mono/ibm-plex/IBMPlexMono-Italic.ttf");
+}
+
+@font-face{
+
+	font-family: "ibm-plex-bold";
+	src: url("../fonts/mono/ibm-plex/IBMPlexMono-Bold.ttf");
+}
+
+@font-face{
+
+	font-family: "ibm-plex-bold-italic";
+	src: url("../fonts/mono/ibm-plex/IBMPlexMono-BoldItalic.ttf");
+}
+
+/* NIMBUS MONO CONDENSED */
+
+@font-face{
+
+	font-family: "nimbus-mono-condensed";
+	src: url("../fonts/mono/nimbus-15-mono-condensed/zcoN-Regular.otf");
+}
+
+@font-face{
+
+	font-family: "nimbus-mono-condensed-oblique";
+	src: url("../fonts/mono/nimbus-15-mono-condensed/zcoN-Oblique.otf");
+}
+
+/* ARCHIVO */
+
+@font-face{
+
+	font-family: "archivo";
+	src: url("../fonts/sans-serif/archivo/Archiv0-Regular.otf");
+}
+
+@font-face{
+
+	font-family: "archivo_italic";
+	src: url("../fonts/sans-serif/archivo/Archiv0-Italic.otf");
+}
+
+@font-face{
+
+	font-family: "archivo_bold";
+	src: url("../fonts/sans-serif/archivo/Archiv0-Bold.otf");
+}
+
+@font-face{
+
+	font-family: "archivo_bold-italic";
+	src: url("../fonts/sans-serif/archivo/Archiv0-BoldItalic.otf");
+}
+
+/* INTER */
+
+@font-face{
+
+	font-family: "inter";
+	src: url("../fonts/sans-serif/inter/Inter-Regular.otf");
+}
+
+@font-face{
+
+	font-family: "inter-italic";
+	src: url("../fonts/sans-serif/inter/Inter-Italic.otf");
+}
+
+@font-face{
+
+	font-family: "inter-bold";
+	src: url("../fonts/sans-serif/inter/Inter-Bold.otf");
+
+}
+
+@font-face{
+
+	font-family: "inter-bold-italic";
+	src: url("../fonts/sans-serif/inter/Inter-BoldItalic.otf");
+
+}
+
+@font-face{
+
+	font-family: "inter-black";
+	src: url("../fonts/sans-serif/inter/Inter-Black.otf");
+}
+
+@font-face{
+
+	font-family: "inter-black-italic";
+	src: url("../fonts/sans-serif/inter/Inter-BlackItalic.otf");
+}
+
+/* NIMBUS SANS */
+
+@font-face{
+
+	font-family: "nimbus-sans";
+	src: url("../fonts/sans-serif/nimbus-15-sans/zhv-Reg.otf");
+}
+
+
+@font-face{
+
+	font-family: "nimbus-sans-italic";
+	src: url("../fonts/sans-serif/nimbus-15-sans/zhv-RegIta.otf");
+}
+
+@font-face{
+
+	font-family: "nimbus-sans-bold";
+	src: url("../fonts/sans-serif/nimbus-15-sans/zhv-Bol.otf");
+}
+
+@font-face{
+
+	font-family: "nimbus-sans-bold-italic";
+	src: url("../fonts/sans-serif/nimbus-15-sans/zhv-BolIta.otf");
+}
+
+/* EB GARAMOND */
+
+@font-face{
+
+	font-family: "eb-garamond";
+	src: url("../fonts/serif/eb-garamond/EBGaramond-Regular.otf");
+}
+
+@font-face{
+
+	font-family: "eb-garamond-italic";
+	src: url("../fonts/serif/eb-garamond/EBGaramond-Italic.otf");
+}
+
+@font-face{
+
+	font-family: "eb-garamond-bold";
+	src: url("../fonts/serif/eb-garamond/EBGaramond-Bold.otf");
+}
+
+@font-face{
+
+	font-family: "eb-garamond-bold-italic";
+	src: url("../fonts/serif/eb-garamond/EBGaramond-BoldItalic.otf");
+}
+
+/* LIBRE BASKERVILLE */
+
+@font-face{
+
+	font-family: "libre-baskerville";
+	src: url("../fonts/serif/libre-baskerville/LibreBaskerville-Regular.ttf");
+}
+
+@font-face{
+
+	font-family: "libre-baskerville-italic";
+	src: url("../fonts/serif/libre-baskerville/LibreBaskerville-Italic.ttf");
+}
+
+@font-face{
+
+	font-family: "libre-baskerville-bold";
+	src: url("../fonts/serif/libre-baskerville/LibreBaskerville-Bold.ttf");
+}
+
+@font-face{
+
+	font-family: "libre-baskerville-bold-italic";
+	src: url("../fonts/serif/libre-baskerville/LibreBaskerville-BoldItalic.ttf");
+}
+
+/* LIBRE BODONI */
+
+@font-face{
+
+	font-family: "libre-bodoni";
+	src: url("../fonts/serif/libre-bodoni/LibreBodoni-Regular.otf");
+}
+
+@font-face{
+
+	font-family: "libre-bodoni-italic";
+	src: url("../fonts/serif/libre-bodoni/LibreBodoni-Italic.otf");
+}
+
+@font-face{
+
+	font-family: "libre-bodoni-bold";
+	src: url("../fonts/serif/libre-bodoni/LibreBodoni-bold.otf");
+}
+
+@font-face{
+
+	font-family: "libre-bodoni-bold-italic";
+	src: url("../fonts/serif/libre-bodoni/LibreBodoni-BoldItalic.otf");
+}
+
+/* LINUX LIBERTINE */
+
+@font-face{
+
+	font-family: "linux-libertine";
+	src: url("../fonts/serif/linux-libertine/LinLibertine_R.otf");
+}
+
+@font-face{
+
+	font-family: "linux-libertine-italic";
+	src: url("../fonts/serif/linux-libertine/LinLibertine_RI.otf");
+}
+
+@font-face{
+
+	font-family: "linux-libertine-bold";
+	src: url("../fonts/serif/linux-libertine/LinLibertine_RB.otf");
+}
+
+@font-face{
+
+	font-family: "linux-libertine-bold-italic";
+	src: url("../fonts/serif/linux-libertine/LinLibertine_RBI.otf");
+}
+
+/* NIMBUS ROMAN */
+
+@font-face{
+
+	font-family: "nimbus-roman";
+	src: url("../fonts/serif/nimbus-15-roman/ztm-Reg.otf");
+
+}
+
+@font-face{
+
+	font-family: "nimbus-roman-italic";
+	src: url("../fonts/serif/nimbus-15-roman/ztm-RegIta.otf");
+
+}
+
+
+/* ---------------------------------------------------------------
+   POLICES WINDOWS XP
+   - Tahoma        : texte de l'interface
+   - Trebuchet MS  : titres de fenêtres (en gras)
+   Si la police est installée sur l'ordinateur du visiteur (Windows,
+   macOS), elle est utilisée directement. Sinon, le navigateur tente
+   le fichier du dossier ../fonts/ (s'il existe), puis la police
+   suivante de la liste (voir --font-ui / --font-title dans main.css).
+--------------------------------------------------------------- */
+
+@font-face{
+	font-family: "tahoma-web";
+	font-weight: normal;
+	src: local("Tahoma"), local("Tahoma Regular"), url("../fonts/tahoma/tahoma.ttf");
+}
+
+@font-face{
+	font-family: "tahoma-web";
+	font-weight: bold;
+	src: local("Tahoma Bold"), local("Tahoma-Bold"), url("../fonts/tahoma/tahomabd.ttf");
+}
+
+@font-face{
+	font-family: "trebuchet-ms";
+	font-weight: normal;
+	src: local("Trebuchet MS"), local("TrebuchetMS"), url("../fonts/trebuchet/trebuc.ttf");
+}
+
+@font-face{
+	font-family: "trebuchet-ms";
+	font-weight: bold;
+	/* pas de fichier gras fourni : à défaut, le navigateur épaissit trebuc.ttf
+	   (pour le vrai gras : ajouter trebucbd.ttf dans fonts/trebuchet/ et le déclarer ici) */
+	src: local("Trebuchet MS Bold"), local("TrebuchetMS-Bold"), url("../fonts/trebuchet/trebuc.ttf");
+}

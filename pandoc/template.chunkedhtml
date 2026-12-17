@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="$lang$" xml:lang="$lang$"$if(dir)$ dir="$dir$"$endif$>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+$for(author-meta)$
+  <meta name="author" content="$author-meta$" />
+$endfor$
+$if(date-meta)$
+  <meta name="dcterms.date" content="$date-meta$" />
+$endif$
+$if(keywords)$
+  <meta name="keywords" content="$for(keywords)$$keywords$$sep$, $endfor$" />
+$endif$
+$if(description-meta)$
+  <meta name="description" content="$description-meta$" />
+$endif$
+  <title>$if(title-prefix)$$title-prefix$ – $endif$$pagetitle$</title>
+$for(css)$
+  <link rel="stylesheet" href="$css$" />
+$endfor$
+$for(header-includes)$
+  $header-includes$
+$endfor$
+$if(math)$
+  $math$
+$endif$
+</head>
+<body class="$if(top)$pages$else$index$endif$">
+$for(include-before)$
+$include-before$
+$endfor$
+<header id="fenetre-titre">
+$if(title)$
+<h1 id="title">$title$</h1>
+$if(subtitle)$
+<div id="subtitle">$subtitle$</div>
+$endif$
+$for(author)$
+<div id="author">$author$</div>
+$endfor$
+$endif$
+$if(abstract)$
+<div id="abstract">
+$abstract$
+</div>
+$endif$
+</header>
+<nav class="icon-bureau">
+$if(top)$		
+<div id="title-link" class="link"><a href="#fenetre-titre">Abstract</a></div>
+$if(toc-title)$
+<div id="toc-link" class="link"><a href="#fenetre-sommaire">$toc-title$</a></div>
+$endif$
+$endif$
+<div id="bibliographie-link" class="link"><a href="#bibliographie">Bibliographie</a></div>
+<div id="webographie-link" class="link"><a href="#webographie">Webographie</a></div>
+<div id="annexes-link" class="link"><a href="#annexes">Annexes</a></div>
+</nav>
+<div id="fenetre-sommaire">
+	<h2>$toc-title$</h2>
+$table-of-contents$
+</div>
+$if(body)$
+<main>
+$body$
+</main>
+$endif$
+<footer>
+	<div id="bottom-title">
+		<span class="title">$title$</span>
+		<span class="author">$author$</span>
+	</div>
+<div id="directions">
+$if(previous.url)$
+	<div id="previous" class="arrow"><a href="$previous.url$"></a></div>
+$elseif(top)$
+	<div id="previous" class="arrow"><a href="index.html"></a></div>
+$endif$
+$if(next.url)$
+	<div id="next" class="arrow"><a href="$next.url$"></a></div>
+$else$
+	<div id="next" class="arrow"><a href="index.html"></a></div>
+$endif$
+</div>
+</footer>
+$for(include-after)$
+$include-after$
+$endfor$
+</body>
+	<script src="../assets/js/pandoc.js"></script>
+	<script src="../assets/js/main.js"></script>
+</html>

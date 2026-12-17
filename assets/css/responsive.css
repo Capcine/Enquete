@@ -1,0 +1,104 @@
+/* ///////////////////////////////////////// GRAND ECRAN ////////////////////////////////////////////////// */
+
+@media (min-width: 1700px){
+
+    :root{
+        --font-size: 24px;
+        --line-height: 24px;
+
+        --title-font-size:  32px;
+        --title-line-height:  32px;
+
+        --mega-title-font-size: 42px;
+        --mega-title-line-height: 50px;
+    }
+
+/* ///// Icon bureau ///// */
+
+    .icon-bureau {
+        gap:5vh;
+    }
+    .icon-bureau p{
+        font-size: calc(var(--font-size) * 1);
+    }
+
+    .icon-bureau img{
+        width: calc(var(--font-size) * 3) ;
+        height: 84px;
+    }
+/* ////// Footer ///// */
+    footer {
+        bottom:0;
+        background-size: 100%;
+    }
+    #bottom-title {
+        height: calc(var(--line-height) * 2);
+    }
+
+    footer #start {
+        height: calc(var(--font-size) * 1);
+    }
+
+    footer #trailing {
+        height: calc(var(--font-size) * 1);
+    }
+
+    footer #heure {
+        font-size: calc(var(--font-size) * 1);
+    }
+
+
+    /* Fenetre */
+    #fenetre-titre{
+        width: 1000px;
+    }
+    #fenetre-sommaire{
+        width: 750px;
+        
+    }
+    .chapitre {
+        width : 750px;
+    }
+
+
+}
+
+
+/* ///////////////////////////////////////// TELEPHONE ////////////////////////////////////////////////// */
+
+
+@media (max-width: 900px){
+    body {
+        /* background-color: tomato; */
+        background-size: 400%;
+    }
+
+    .icon-bureau {
+        width: 100%;
+        justify-content: space-around;
+    }
+
+    #fenetre-titre,
+    #fenetre-sommaire,
+    .chapitre{
+        left: 0;
+        right: 0;
+        width: auto;
+        top: 12vh;
+        padding: 1vw;
+    }
+
+    .chapitre .content{
+	max-height: 80vh;
+	overflow-y: auto;
+    }
+
+    
+    #start-menu img {
+        width: 100%;
+        height: auto;
+    }
+    
+    
+
+}

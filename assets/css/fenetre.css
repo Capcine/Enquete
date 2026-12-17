@@ -1,0 +1,153 @@
+/* ==========================================================
+   ÉTATS DES FENÊTRES : ouvert / réduit / fermé
+   Aucun JavaScript : chaque fenêtre a un groupe de 3 boutons
+   radio cachés, et le CSS lit celui qui est coché.
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. BASE (à garder une seule fois)
+   ---------------------------------------------------------- */
+
+/* Les boutons radio d'état ne sont jamais visibles */
+.etat{
+    display: none;
+}
+
+/* Par défaut, tout est caché : ce sont les règles de chaque
+   fenêtre (partie 3) qui décident de ce qu'on affiche */
+.fenetre{
+    display: none;
+}
+
+
+/* ----------------------------------------------------------
+   2. BOUTONS DE LA BARRE DE TITRE (réduire / agrandir / fermer)
+   Trois images séparées de 22 x 22 px, affichées en fond de
+   chaque <label>.
+   ---------------------------------------------------------- */
+
+.boutons{
+    display: flex;
+    gap: 2px;
+    margin-left: auto;      /* pousse les boutons à droite de la barre */
+    margin-right: 0.2em;
+}
+
+.boutons label{
+    width: 22px;
+    height: 22px;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    cursor: pointer;
+}
+
+.btn-reduire{ background-image: url(../img/Minimize.png); }
+.btn-agrandir{ background-image: url(../img/Maximize.png); cursor: default; }  /* sans action ici */
+.btn-fermer{ background-image: url(../img/Close_1.png); }
+
+
+/* ----------------------------------------------------------
+   3. BARRE DES TÂCHES
+   Un bouton par fenêtre, dans <div id="start"> du footer.
+   Il contient DEUX labels qui se partagent la même place :
+   - .tache-ouvrir : visible quand la fenêtre est réduite
+   - .tache-reduire : visible quand la fenêtre est ouverte
+   ---------------------------------------------------------- */
+
+#start{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px;
+}
+
+.tache{
+    display: none;                 /* caché tant que la fenêtre est fermée */
+    width: 160px;
+    height: 26px;
+    border-radius: 3px;
+    background: #3C81F3;           /* aspect "relevé" : fenêtre réduite */
+    color: #FFFFFF;
+    font-size: 12px;
+    line-height: 1;
+    overflow: hidden;
+}
+
+.tache label{
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 6px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.tache label img{
+    height: 16px;
+    width: auto;
+}
+
+.tache .tache-reduire{
+    display: none;                 /* affiché seulement si la fenêtre est ouverte */
+}
+
+
+/* ----------------------------------------------------------
+   4. UN BLOC PAR FENÊTRE
+   Pour ajouter une fenêtre : copie un bloc et remplace le mot
+   "sommaire" par son nom (ex. "chap1", "titre"...).
+   ---------------------------------------------------------- */
+
+/* ---- SOMMAIRE ---- */
+
+/* OUVERT : la fenêtre est visible */
+body:has(#sommaire-ouvert:checked) #fenetre-sommaire{
+    display: block;
+}
+
+/* OUVERT ou RÉDUIT : la fenêtre a un bouton dans la barre des tâches */
+body:has(#sommaire-ouvert:checked) #tache-sommaire,
+body:has(#sommaire-reduit:checked) #tache-sommaire{
+    display: flex;
+}
+
+/* OUVERT : le bouton de tâche paraît enfoncé et sert à réduire */
+body:has(#sommaire-ouvert:checked) #tache-sommaire{
+    background: #1E52B7;
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+body:has(#sommaire-ouvert:checked) #tache-sommaire .tache-ouvrir{
+    display: none;
+}
+body:has(#sommaire-ouvert:checked) #tache-sommaire .tache-reduire{
+    display: flex;
+}
+
+/* RÉDUIT : rien à ajouter. La fenêtre reste cachée (règle de base),
+   et le bouton de tâche sert à la rouvrir (.tache-ouvrir visible).
+   FERMÉ : rien non plus. Ni fenêtre, ni bouton de tâche. */
+
+
+/* ---- CHAPITRE 1 ---- */
+
+body:has(#chap1-ouvert:checked) #fenetre-chap1{
+    display: block;
+}
+
+body:has(#chap1-ouvert:checked) #tache-chap1,
+body:has(#chap1-reduit:checked) #tache-chap1{
+    display: flex;
+}
+
+body:has(#chap1-ouvert:checked) #tache-chap1{
+    background: #1E52B7;
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+body:has(#chap1-ouvert:checked) #tache-chap1 .tache-ouvrir{
+    display: none;
+}
+body:has(#chap1-ouvert:checked) #tache-chap1 .tache-reduire{
+    display: flex;
+}

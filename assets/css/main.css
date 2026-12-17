@@ -1,0 +1,691 @@
+/* VARIABLES */
+
+:root{
+
+	/* polices Windows XP */
+	--font-ui: Tahoma, "tahoma-web", Verdana, sans-serif;
+	--font-title: "Trebuchet MS", "trebuchet-ms", Tahoma, sans-serif;
+
+	--font-size: 12px;
+	--line-height: 16px;
+
+	--title-font-size:  16px;
+	--title-line-height:  20px;
+
+	--mega-title-font-size: 32px;
+	--mega-title-line-height: 40px;
+
+	--columns: 7;
+}
+
+/*/////////////////////////////////////////////// GENERAL  /////////////////////////////////////////////*/
+
+body{
+	
+	font-family: var(--font-ui);
+	font-size: var(--font-size);
+	line-height: var(--line-height);
+
+	padding: var(--line-height);
+	padding-bottom: calc(var(--line-height) * 6);
+	background-image: url("../img/Fond.jpg");
+	background-size: cover;
+    background-repeat: no-repeat;
+
+}
+
+.index{
+    padding: var(--line-height);
+}
+main{
+	padding: var(--line-height);
+	/* background-color: tomato; */
+}
+
+
+
+/*/////////////////////////////////////////////// TEXTE  /////////////////////////////////////////////*/
+
+h3:not(:last-child, :has(+ section)),
+h2:not(:last-child, :has(+ section)),
+h4:not(:last-child, :has(+ section)),
+/* p:not(:last-child, :has(+ section)),
+ul:not(:last-child, :has(+ section)), */
+figure:not(:last-child, :has(+ section)),
+ol:not(:last-child, :has(+ section)){
+
+	margin-bottom: var(--line-height);
+}
+
+#title,
+#author,
+h1, h3, h2{
+
+	font-family: var(--font-ui);
+}
+
+#title,
+#fenetre-sommaire .content > ul > li > a,
+h1{
+	font-size: var(--mega-title-font-size);
+	line-height: var(--mega-title-line-height);
+}
+
+h1{
+	margin-bottom: calc(var(--line-height) * 2);
+}
+
+.content h2,
+h3, 
+#author{
+	font-size: var(--title-font-size);
+	line-height: var(--title-line-height);
+}
+
+h3, 
+#author{
+
+	margin-bottom: calc(var(--line-height) * 2);
+}
+
+
+.content h2,
+p{
+	margin-bottom: var(--line-height);
+}
+
+/* .toc-section-number {
+display:none;
+} */
+/*/////////////////////////////////////////// NOTE DE BAS DE PAGE  //////////////////////////////////////////*/
+
+.notes{
+	margin-top: calc(var(--line-height) * 2);
+	padding-top: var(--line-height);
+	border-top: 1px solid #ACA899;
+	font-size: calc(var(--font-size) - 1px);
+	line-height: calc(var(--line-height) - 2px);
+}
+
+.notes-title{
+	display:none;
+}
+
+.notes ol{
+	list-style: none;
+	padding-left: 0;
+}
+
+.notes li{
+	display: flex;
+	gap: 0.75em;
+	margin-bottom: calc(var(--line-height) / 2);
+}
+
+.notes li blockquote,
+.notes li p{
+	margin: 0;
+}
+
+.notes .note-number{
+	flex: none;
+	min-width: 1.5em;
+	text-align: right;
+	text-decoration: underline;
+	color: #002EBE;
+	cursor: pointer;
+}
+
+
+sup {
+	text-decoration: underline;
+	color: #002EBE;
+}
+
+/*/////////////////////////////////////////////// FENETRE  /////////////////////////////////////////////////*/
+
+main h1{
+	display: none;
+}
+
+.chapitre {
+	display: none;
+	width : 560px;
+	left: 40vw;
+}
+.chapitre .content h2{
+	display: none;
+}
+
+.target,
+.chapitre:target,
+.chapitre:has(:target),
+#fenetre-titre:target,
+#fenetre-sommaire:target,
+#fenetre-annexe:target{
+	display: block;
+}
+
+/* creation de la barre de scroll selon taille */
+.chapitre .content{
+	max-height: 65vh;
+	overflow-y: auto;
+}
+
+.fenetre{
+	border-radius: 15px 15px 0 0;
+	/* margin:2em; */
+	position: absolute;
+}
+
+
+.titleBar{
+	background-image: url(../img/HautDiv.png);
+	background-size: 100% 100%;
+	background-repeat: no-repeat;
+	padding: 0.2em;
+	display: flex; 
+	align-items: center; 
+}
+
+.titleBar h2{
+	margin: 0;
+	line-height: 1;
+}
+
+.icon{
+	margin-left: 0.2em;
+	height: 16px;
+	width: auto;
+}
+
+.content{
+	padding: var(--line-height) 0.5em;
+	background-color: #ECE9D8;
+	border: 2px solid #002EBE ;
+	border-top: none;
+}
+
+.titleBar h2 {
+    font-family: var(--font-title);
+    font-weight: bold;
+    color:#FFFFFF;
+    text-shadow: 1px 1px 0px rgb(0, 0, 0,0.5);
+    padding-left: 0.5em;
+}
+
+/* Close */
+.boutons{
+    margin-left: auto;
+    margin-right: 0.2em;
+}
+
+.boutons img{
+    display: block;
+}
+
+main .content {
+	padding-top: 0.5em;
+	padding-bottom: 0;
+}
+
+.close{
+	width: 24px;
+	height: 24px;
+	background: url("../img/Close.png") no-repeat 0 0;   /* 0 0 = collée en haut à gauche, taille réelle */
+	cursor: pointer;
+}
+
+.close:hover{
+	background-image: url("../img/CloseHover.png");
+}
+
+.close:active{
+	background-image: url("../img/CloseActive.png");   /* attention : "Active", pas "Pressed" */
+}
+
+/* ////////////////////////////////////////// suivant - précédent //////////////////////////////////////// */
+
+.navigation a:hover{
+	cursor: pointer;
+}
+
+.navigation{
+	display: flex;
+	justify-content: space-between;
+	/* background-color: #818181; */
+}
+
+
+.navigation .prev,
+.navigation .next{
+	height: 24px;
+	font-size: 0;
+	margin-bottom: 4px;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: contain;
+	cursor: pointer;
+	user-select: none;
+
+}
+
+
+.navigation .prev{
+	aspect-ratio: 176 / 46;
+	background-image: url(../img/PrecedentButton.png);
+}
+.navigation .next{
+	aspect-ratio: 152 / 46;
+	background-image: url(../img/SuivantButton.png);
+}
+
+.navigation .prev:hover{
+		background-image: url(../img/PrecedentButtonHover.png);
+}
+.navigation .next:hover{
+		background-image: url(../img/SuivantButtonHover.png);
+}
+
+.navigation .prev:active{
+		background-image: url(../img/PrecedentButtonActive.png);
+}
+.navigation .next:active{
+		background-image: url(../img/SuivantButtonActive.png);
+}
+
+.navigation .prev.disabled{
+	background-image: url(../img/PrecedentButtonDisable.png);
+	cursor: default;
+}
+.navigation .next.disabled{
+	background-image: url(../img/SuivantButtonDisable.png);
+	cursor: default;
+}
+
+/*//////////////////////////////////////////// FENETRE TITRE ///////////////////////////////////////////////*/
+
+#fenetre-titre{
+    top: 160px;
+    left: 50px;
+	width: 500px;
+}
+#fenetre-titre .content h2{
+	display: none;
+}
+
+#fenetre-titre h1{
+	margin-bottom: 0;
+}
+
+#fenetre-titre .content {
+	padding-top: 0.5em;
+	padding-bottom: 0;
+}
+
+/*//////////////////////////////////////////// FENETRE SOMMAIRE ///////////////////////////////////////////////*/
+
+#fenetre-sommaire{
+    bottom: 60px;
+    left: 40px;
+    width: 560px;
+	
+	/* height: 400px; */
+	/* overflow-y: auto; */
+}
+
+#fenetre-sommaire .content h2{
+	display: none;
+}
+#fenetre-sommaire .content #toc-retrouvailles-contenu-numérique{
+	display: none;
+}
+
+
+#fenetre-sommaire .content > ul > li > a{
+	display: block;
+	font-size:  calc(var(--mega-title-font-size) * 0.8);
+	margin-bottom: calc(var(--title-line-height)*0.1);
+}
+
+#fenetre-sommaire .content > ul > li > ul >li > a {
+
+	display: block;
+	margin-bottom: var(--title-line-height);
+	color: #002EBE;
+	text-decoration: underline;
+}
+
+#fenetre-sommaire .content > ul > li > ul > li > ul > li > a {
+	color: #002EBE;
+	text-decoration: underline;
+}
+
+#fenetre-sommaire .content > ul > li > ul >li > a {
+	font-size:  var(--title-font-size);
+	line-height: var(--title-line-height);
+}
+
+#fenetre-sommaire .content > ul > li > ul >li > a {
+
+	margin-top: var(--title-line-height);
+	
+}
+
+
+#toc-retrouvailles-explorer-la-mémoire-du-web .toc-section-number{
+	display: none;
+}
+
+#SousTitreSommaire {
+	font-size:  var(--font-size);	
+}
+
+#fenetre-sommaire li img{
+	display:none;
+}
+
+#fenetre-sommaire .content {
+	padding-top: 0.5em;
+	padding-bottom: 0;
+}
+#fenetre-sommaire .content li:has(> #toc-bibliographie) { 
+	display: none; 
+}
+#fenetre-sommaire .content li:has(> #toc-webographie) { 
+	display: none; 
+}
+#fenetre-sommaire .content li:has(> #toc-annexes) { 
+	display: none; 
+}
+
+/*//////////////////////////////////////////// FENETRE MEMOIRE /////////////////////////////////////////////*/
+
+main figure img {
+	display: block;
+	margin: 0 auto;
+	width: 80%;
+	height: auto;
+	border: 1px solid #9da2b2;
+}
+
+main figcaption{
+	text-align: center;
+	font-size:  var(--font-size);
+	line-height: var(--line-height);
+	margin-top: 0.2em;
+	margin-bottom: 0.8em;
+	color: #9da2b2;
+
+}
+/*//////////////////////////////////////// FENETRE bibliographie ///////////////////////////////////////////*/
+
+#bibliographie h3{
+	font-size:  calc(var(--title-font-size)*1.2);
+	line-height: var(--title-line-height);
+}
+
+#bibliographie a{
+	color: #002EBE;
+	text-decoration: underline;
+}
+
+#bibliographie{
+    bottom: 35px;
+    left: 520px;
+    width: 560px;
+}
+
+/*/////////////////////////////////////////// FENETRE webographie //////////////////////////////////////////*/
+#webographie h3{
+	font-size:  calc(var(--title-font-size)*1.2);
+	margin-bottom: 16px;	
+}
+
+#webographie h4{
+	font-size:  calc(var(--title-font-size)* 0.9);
+}
+
+#webographie a{
+	color: #002EBE;
+	text-decoration: underline;
+}
+
+#webographie{
+    bottom: 40px;
+    left: 620px;
+    width: 560px;
+}
+
+/*/////////////////////////////////////////// FENETRE annexe ///////////////////////////////////////////////*/
+#annexes a{
+	color: #002EBE;
+	text-decoration: underline;
+}
+
+#annexes{
+    bottom: 40px;
+    left: 80px;
+    width: 560px;
+}
+
+/*///////////////////////////////////////////// BARRE SCROLL  ///////////////////////////////////////////////*/
+
+.content::-webkit-scrollbar{
+    width: 17px;
+	background: #EEEDE5;
+    border-left: 1px solid #D6D2C2;
+}
+
+/* Le rail */
+.content::-webkit-scrollbar-track{
+    background: transparent;
+}
+
+/* La poignée qu'on fait glisser */
+.content::-webkit-scrollbar-thumb{
+    background-color: transparent;
+    background-image:
+        url(../img/Handler1.svg),
+        url(../img/Handler3.svg),
+        url(../img/Handler2.svg);
+    background-position: top center, bottom center, center;
+    background-repeat: no-repeat, no-repeat, repeat-y;
+    background-size: 100% auto;   /* chaque image prend la largeur de la barre, sans être déformée */
+    border: none;
+    outline: none;
+    border-radius: 0;
+}
+
+.content::-webkit-scrollbar-thumb:hover{
+    background-color: transparent;
+    background-image:
+        url(../img/HandlerHover1.svg),
+        url(../img/HandlerHover3.svg),
+        url(../img/HandlerHover2.svg);
+    background-position: top center, bottom center, center;
+    background-repeat: no-repeat, no-repeat, repeat-y;
+    background-size: 100% auto;   /* chaque image prend la largeur de la barre, sans être déformée */
+    border: none;
+    outline: none;
+    border-radius: 0;
+}
+
+.content::-webkit-scrollbar-thumb:active{
+    background-color: transparent;
+    background-image:
+        url(../img/HandlerPressed1.svg),
+        url(../img/HandlerPressed3.svg),
+        url(../img/HandlerPressed2.svg);
+    background-position: top center, bottom center, center;
+    background-repeat: no-repeat, no-repeat, repeat-y;
+    background-size: 100% auto;   /* chaque image prend la largeur de la barre, sans être déformée */
+    border: none;
+    outline: none;
+    border-radius: 0;
+}
+
+/* Les boutons haut / bas */
+.content::-webkit-scrollbar-button:single-button{
+    height: 20px;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.content::-webkit-scrollbar-button:single-button:vertical:decrement{
+    background-image: url(../img/UpButton.svg);
+	background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.content::-webkit-scrollbar-button:single-button:vertical:decrement:hover{
+    background-image: url(../img/UpButtonHover.svg);
+	background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.content::-webkit-scrollbar-button:single-button:vertical:decrement:active{
+    background-image: url(../img/UpButtonPressed.svg);
+	background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.content::-webkit-scrollbar-button:single-button:vertical:increment{
+    background-image: url(../img/DownButton.svg);
+	background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+.content::-webkit-scrollbar-button:single-button:vertical:increment:hover{
+	background-image: url(../img/DownButtonHover.svg);
+	background-size: 100% 100%;
+	background-repeat: no-repeat;
+}
+
+.content::-webkit-scrollbar-button:single-button:vertical:increment:active{
+	background-image: url(../img/DownButtonPressed.svg);
+	background-size: 100% 100%;
+	background-repeat: no-repeat;
+}
+
+
+/*/////////////////////////////////////////////// FOOTER  /////////////////////////////////////////////*/
+
+footer {
+	position: fixed;
+	bottom: 0px;
+	left: 0px;
+	width: 100%;
+	height: calc(var(--line-height) * 2);
+	background-image: url(../img/BarreTacheFond.svg);
+	display: flex;
+	align-items: center;
+	background-repeat :repeat repeat;
+
+}
+
+#bottom-title{
+	position: fixed;
+	background-image: url(../img/BarreTacheStart.svg);
+	display: flex;
+	bottom: 0px;
+	left: 0px;
+	height: calc(var(--line-height) * 2);
+	aspect-ratio: 100 / 30;
+	background-size: 100% 100%;
+
+	align-items: center;
+	background-size: cover;
+	background-repeat: no-repeat;
+}
+
+#bottom-title:hover{
+	background-image: url(../img/BarreTacheStartHover.svg);
+}
+#bottom-title:active{
+	background-image: url(../img/BarreTacheStartActive.svg);
+}
+
+#bottom-title .title{
+	display: none;
+}
+
+#bottom-title .author{
+	display: none;
+}
+
+#heure {
+	height: calc(var(--line-height) * 2);
+	aspect-ratio: 73 / 30;
+	font-family: var(--font-ui);
+	background-image: url(../img/FondHeure.png);
+	font-size: calc(var(--font-size) *  1.7);
+	color: rgb(255, 255, 255);
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	display: flex;
+	justify-content: center;  
+	align-items: center; 
+}
+
+/*/////////////////////////////////////////////// MENU DEMARRER  /////////////////////////////////////////////*/
+
+footer{
+	z-index: 9999;   /* la barre et le menu restent au-dessus des fenêtres */
+}
+
+#bottom-title{
+	cursor: pointer;
+}
+
+#start-menu{
+	display: none;
+	position: absolute;
+	bottom: 100%;
+	left: 0;
+}
+
+#start-menu.open{
+	display: block;
+}
+
+#start-menu img{
+	display: block;
+	width: 25%;
+	height: auto;
+	margin: 1px 2px;
+}
+
+/*/////////////////////////////////////////////// ICON  /////////////////////////////////////////////*/
+
+.icon-bureau {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 3vh;
+	/* background-color: rgba(0, 0, 0, 0.5); */
+}
+.icon-bureau a{
+	/* background-color: purple; */
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5vw;
+	width: 5vw;
+	height: 11vh;
+}
+
+.icon-bureau img{
+	/* background-color: tomato; */
+	width:32px;
+	height: 32px;
+}
+
+.icon-bureau p{
+	/* background-color: white; */
+	font-family: var(--font-ui);
+	font-size: 12px;
+	line-height: 16px;
+	color: rgb(0, 0, 0);
+}

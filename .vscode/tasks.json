@@ -1,0 +1,15 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Pandoc Mémoire",
+            "type": "shell",
+            "command": "pandoc -o memoire memoire.odt  -f odt -t chunkedhtml --wrap=none --split-level=1 --toc --toc-depth=3 --section-divs --template pandoc/template.chunkedhtml --metadata-file meta.yaml --css '../assets/css/reset.css' --css '../assets/css/fonts.css' --css '../assets/css/main.css' --css '../assets/css/responsive.css'  --number-sections " ,
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}

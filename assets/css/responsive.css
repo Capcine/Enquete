@@ -86,6 +86,7 @@
     .chapitre{
         left: 0;
         right: 0;
+        bottom: auto;
         width: auto;
         top: 12vh;
         padding: 1vw;

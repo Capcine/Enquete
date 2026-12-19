@@ -5,6 +5,7 @@
 	/* polices Windows XP */
 	--font-ui: Tahoma, "tahoma-web", Verdana, sans-serif;
 	--font-title: "Trebuchet MS", "trebuchet-ms", Tahoma, sans-serif;
+	--font-icons: var(--font-ui);
 
 	--font-size: 12px;
 	--line-height: 16px;
@@ -97,7 +98,6 @@ p{
 /* .toc-section-number {
 display:none;
 } */
- 
 /*/////////////////////////////////////////// NOTE DE BAS DE PAGE  //////////////////////////////////////////*/
 
 .notes{
@@ -167,10 +167,12 @@ main h1{
 	display: block;
 }
 
-
+/* creation de la barre de scroll selon taille */
 .chapitre .content{
 	max-height: 65vh;
 	overflow-y: auto;
+	overflow-x: hidden;
+	overflow-wrap: anywhere;
 }
 
 .fenetre{
@@ -304,7 +306,7 @@ main .content {
 	cursor: default;
 }
 
-/*//////////////////////////////////////////// FENETRE abstract ///////////////////////////////////////////////*/
+/*//////////////////////////////////////////// FENETRE TITRE ///////////////////////////////////////////////*/
 
 #fenetre-titre{
     top: 160px;
@@ -315,8 +317,8 @@ main .content {
 	display: none;
 }
 
-#fenetre-titre h1, #author{
-	display: none;
+#fenetre-titre h1{
+	margin-bottom: 0;
 }
 
 #fenetre-titre .content {
@@ -521,14 +523,13 @@ main figcaption{
     background-position: top center, bottom center, center;
     background-repeat: no-repeat, no-repeat, repeat-y;
     background-size: 100% auto;
-    border: none;
     outline: none;
     border-radius: 0;
 }
 
 /* Les boutons haut / bas */
 .content::-webkit-scrollbar-button:single-button{
-    height: 20px;
+    height: 17px; 
     background-color: transparent;
     background-repeat: no-repeat;
     background-position: center;
@@ -536,36 +537,36 @@ main figcaption{
 
 .content::-webkit-scrollbar-button:single-button:vertical:decrement{
     background-image: url(../img/UpButton.svg);
-	background-size: 100% 100%;
+	background-size: 16px 17px;
     background-repeat: no-repeat;
 }
 
 .content::-webkit-scrollbar-button:single-button:vertical:decrement:hover{
     background-image: url(../img/UpButtonHover.svg);
-	background-size: 100% 100%;
+	background-size: 16px 17px;
     background-repeat: no-repeat;
 }
 
 .content::-webkit-scrollbar-button:single-button:vertical:decrement:active{
     background-image: url(../img/UpButtonPressed.svg);
-	background-size: 100% 100%;
+	background-size: 16px 17px;
     background-repeat: no-repeat;
 }
 
 .content::-webkit-scrollbar-button:single-button:vertical:increment{
     background-image: url(../img/DownButton.svg);
-	background-size: 100% 100%;
+	background-size: 16px 17px;
     background-repeat: no-repeat;
 }
 .content::-webkit-scrollbar-button:single-button:vertical:increment:hover{
 	background-image: url(../img/DownButtonHover.svg);
-	background-size: 100% 100%;
+	background-size: 16px 17px;
 	background-repeat: no-repeat;
 }
 
 .content::-webkit-scrollbar-button:single-button:vertical:increment:active{
 	background-image: url(../img/DownButtonPressed.svg);
-	background-size: 100% 100%;
+	background-size: 16px 17px;
 	background-repeat: no-repeat;
 }
 
@@ -633,7 +634,7 @@ footer {
 /*/////////////////////////////////////////////// MENU DEMARRER  /////////////////////////////////////////////*/
 
 footer{
-	z-index: 9999;   /* la barre et le menu restent au-dessus des fenêtres */
+	z-index: 9999;
 }
 
 #bottom-title{
@@ -685,7 +686,7 @@ footer{
 
 .icon-bureau p{
 	/* background-color: white; */
-	font-family: var(--font-ui);
+	font-family: var(--font-icons);
 	font-size: 12px;
 	line-height: 16px;
 	color: rgb(0, 0, 0);

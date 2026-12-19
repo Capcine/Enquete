@@ -317,14 +317,16 @@ main .content {
 	display: none;
 }
 
-#fenetre-titre h1{
-	margin-bottom: 0;
+#fenetre-titre h1, #author{
+	display: none;
 }
 
 #fenetre-titre .content {
 	padding-top: 0.5em;
 	padding-bottom: 0;
 }
+
+
 
 /*//////////////////////////////////////////// FENETRE SOMMAIRE ///////////////////////////////////////////////*/
 

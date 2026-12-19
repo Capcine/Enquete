@@ -1,13 +1,10 @@
-// fenêtres ouvertes uniquement depuis les icônes du bureau / le sommaire :
-// pas de numéro, et en dehors de la navigation précédent / suivant
 const extras = ["bibliographie", "webographie", "annexes"];
 
 // met une fenêtre au premier plan (au-dessus de toutes les autres)
-var topWindow = null;   // la fenêtre actuellement au premier plan
+var topWindow = null;  
 
 function bringToFront(win){
 
-	// déjà tout en haut : rien à faire
 	if(win === topWindow && win.style.zIndex) return;
 
 	win.style.zIndex = index;
@@ -22,7 +19,6 @@ function openWindow(target){
 	window.location.hash = target.id;
 }
 
-// un clic n'importe où dans une fenêtre ouverte la place au premier plan
 function setFocus(){
 
 	document.addEventListener("pointerdown", (e) => {
@@ -35,11 +31,7 @@ function setFocus(){
 
 }
 
-// ----------------------------------------------------------
-// ANNEXES : dossier des PDF + nom de fichier de chaque annexe.
-// Le numéro correspond à "Annexe 1", "Annexe 2"... dans le texte.
-// Les PDF doivent se trouver dans ce dossier (relatif à /memoire/).
-// ----------------------------------------------------------
+
 const ANNEXES_DIR = "../assets/annexes/";
 
 const ANNEXES = {
@@ -49,8 +41,6 @@ const ANNEXES = {
 	4: "Annexe4_InterviewBibliothécaire_ Villefontaine.pdf"
 };
 
-// dans la fenêtre Annexes, chaque ligne "Annexe N" devient un lien qui
-// télécharge le PDF correspondant (même sans lien dans le .odt)
 function setDownloads(){
 
 	const win = document.getElementById("annexes");
@@ -59,7 +49,7 @@ function setDownloads(){
 
 	win.querySelectorAll(".content p, .content li").forEach((line) => {
 
-		// ligne qui en contient d'autres (ex: <li><p>) : on traite la plus interne
+	
 		if(line.querySelector("p, li")) return;
 
 		const match = line.textContent.match(/annexe\s*(\d+)/i);
@@ -69,7 +59,6 @@ function setDownloads(){
 
 		let link = line.querySelector("a");
 
-		// pas de lien (ou lien cassé du .odt) : on en crée un autour du texte
 		if(!link){
 
 			link = document.createElement("A");
@@ -108,7 +97,7 @@ function setLinks(){
 			
 			var target = document.getElementById(idOnly);
 
-			// pas de fenêtre correspondante (ex: Bibliographie / Annexes pas encore créées)
+		
 			if(!target) return;
 
 			if(!target.classList.contains("fenetre")){
@@ -117,7 +106,7 @@ function setLinks(){
 
 			}
 
-			closeOthers(target);   // ferme les autres fenêtres uniquement sur téléphone
+			closeOthers(target);
 			openWindow(target);
 
 		});
@@ -171,7 +160,6 @@ function createButtons(){
 	return buttons;
 }
 
-// icônes de barre de titre particulières (clé = id de la fenêtre)
 const windowIcons = {
 	annexes: "../assets/img/IconAnnexe.png"
 };
@@ -189,7 +177,7 @@ function createNavBar(section){
 	titleBar.classList.add('titleBar');
 	icon.classList.add('icon');
 
-	// icône de la barre de titre : IconTexte.svg par défaut, sinon celle prévue pour la fenêtre
+	
 	icon.src = windowIcons[section.id] || "../assets/img/IconTexte.svg";
 
 	titleBar.appendChild(icon);
@@ -304,7 +292,6 @@ function renumber(){
 
 	spans.forEach((span) => {
 
-		// Bibliographie, Annexes (et leurs sous-parties) : pas de numéro du tout
 		if(isInExtras(span)){
 
 			span.remove();
@@ -319,11 +306,10 @@ function renumber(){
 }
 
 function isInExtras(span){
+	// fonction créer par IA pour permettre de vérifier si un span est dans les extras (Bibliographie, Annexes, Webographie)
 
-	// dans le corps du texte : le titre est dans la section #bibliographie ou #annexes
 	if(span.closest(extras.map((id) => "#" + id).join(","))) return true;
 
-	// dans le sommaire : on remonte les <li> et on regarde le lien de chacun
 	let li = span.closest("li");
 
 	while(li){
@@ -377,7 +363,6 @@ function setFootnotes(){
 			lists.set(section, ol);
 		}
 
-		// garde le numéro d'origine (1, 2, 3… sur tout le mémoire)
 		const number = note.id.replace("fn", "");
 		const back = note.querySelector(".footnote-back");
 		const link = document.createElement("A");
@@ -401,13 +386,12 @@ function setFootnotes(){
 function setFavicon(){
 	// fonction créer par IA pour permettre de changer le favicon du site
 
-	// supprime un éventuel favicon déjà présent
 	document.querySelectorAll("link[rel~='icon']").forEach((l) => l.remove());
 
 	const link = document.createElement("LINK");
 
 	link.rel = "icon";
-	link.type = "image/svg+xml";   // "image/svg+xml" pour un .svg, "image/x-icon" pour un .ico
+	link.type = "image/svg+xml";
 	link.href = "../assets/img/Favicon.svg";
 
 	document.head.appendChild(link);
@@ -426,7 +410,7 @@ function setStartMenu(){
 
 	menu.id = "start-menu";
 
-	img.src = "../assets/img/MenuDemarrer.png";   // <- ton image
+	img.src = "../assets/img/MenuDemarrer.png";
 	img.alt = "";
 	img.draggable = false;
 
@@ -440,7 +424,7 @@ function setStartMenu(){
 
 	});
 
-	// un clic ailleurs referme le menu
+
 	document.addEventListener("click", (e) => {
 
 		if(!menu.contains(e.target)){
@@ -454,7 +438,6 @@ function setStartMenu(){
 function closeOthers(current){
 	// Fonction généré par IA pour fermer toutes les fenêtres sauf celle passée en paramètre
 
-	// uniquement en version téléphone (même seuil que responsive.css)
 	if(!window.matchMedia("(max-width: 900px)").matches) return;
 
 	const windows = document.querySelectorAll(".fenetre.target");
@@ -462,8 +445,6 @@ function closeOthers(current){
 	windows.forEach((w) => {
 
 		if(w === current) return;
-		// if(w.id === "fenetre-titre" || w.id === "fenetre-sommaire") return;
-
 		w.classList.remove("target");
 
 	});
@@ -496,7 +477,6 @@ function createNavButtons(section, chain){
 	const prev = document.createElement("DIV");
 	const nav = document.createElement("DIV");
 
-	// première et dernière section (introduction / conclusion) : pas de précédent / pas de suivant
 	const isFirst = section === chain[0];
 	const isLast = section === chain[chain.length - 1];
 		
@@ -538,8 +518,7 @@ function setOverlayWindows(){
 	
 	const sections = document.querySelectorAll(".level2, #fenetre-titre, #fenetre-sommaire");
 
-	// sections qui s'enchaînent avec précédent / suivant (sans Bibliographie ni Annexes)
-	// calculé avant la boucle, car la boucle vide les id des sections
+
 	const chain = [...document.querySelectorAll(".level2")].filter((s) => !extras.includes(s.id));
 
 	sections.forEach((section) => {

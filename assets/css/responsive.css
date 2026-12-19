@@ -80,22 +80,33 @@
 
     #fenetre-titre,
     #fenetre-sommaire,
+    .chapitre{
+        left: 0;
+        right: 0;
+        width: auto;
+        top: 12vh;
+        top: 12svh;
+        padding: 1vw;
+    }
+
+
+    .chapitre .content{
+	max-height: 80vh;
+	max-height: calc(100svh - 12svh - 32px - (var(--line-height) * 2) - 8px);
+	overflow-y: auto;
+    }
+
     #bibliographie,
     #webographie,
-    #annexes,
-    .chapitre{
+    #annexes{
         left: 0;
         right: 0;
         bottom: auto;
         width: auto;
         top: 12vh;
-        padding: 1vw;
+        top: 12svh;
     }
 
-    .chapitre .content{
-	max-height: 80vh;
-	overflow-y: auto;
-    }
     
     #start-menu img {
         width: 100%;

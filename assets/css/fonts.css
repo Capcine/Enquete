@@ -252,15 +252,6 @@
 }
 
 
-/* ---------------------------------------------------------------
-   POLICES WINDOWS XP
-   - Tahoma        : texte de l'interface
-   - Trebuchet MS  : titres de fenêtres (en gras)
-   Si la police est installée sur l'ordinateur du visiteur (Windows,
-   macOS), elle est utilisée directement. Sinon, le navigateur tente
-   le fichier du dossier ../fonts/ (s'il existe), puis la police
-   suivante de la liste (voir --font-ui / --font-title dans main.css).
---------------------------------------------------------------- */
 
 @font-face{
 	font-family: "tahoma-web";

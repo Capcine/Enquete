@@ -97,6 +97,7 @@ p{
 /* .toc-section-number {
 display:none;
 } */
+ 
 /*/////////////////////////////////////////// NOTE DE BAS DE PAGE  //////////////////////////////////////////*/
 
 .notes{
@@ -166,7 +167,7 @@ main h1{
 	display: block;
 }
 
-/* creation de la barre de scroll selon taille */
+
 .chapitre .content{
 	max-height: 65vh;
 	overflow-y: auto;
@@ -232,7 +233,7 @@ main .content {
 .close{
 	width: 24px;
 	height: 24px;
-	background: url("../img/Close.png") no-repeat 0 0;   /* 0 0 = collée en haut à gauche, taille réelle */
+	background: url("../img/Close.png") no-repeat 0 0;
 	cursor: pointer;
 }
 
@@ -241,7 +242,7 @@ main .content {
 }
 
 .close:active{
-	background-image: url("../img/CloseActive.png");   /* attention : "Active", pas "Pressed" */
+	background-image: url("../img/CloseActive.png");
 }
 
 /* ////////////////////////////////////////// suivant - précédent //////////////////////////////////////// */
@@ -303,7 +304,7 @@ main .content {
 	cursor: default;
 }
 
-/*//////////////////////////////////////////// FENETRE TITRE ///////////////////////////////////////////////*/
+/*//////////////////////////////////////////// FENETRE abstract ///////////////////////////////////////////////*/
 
 #fenetre-titre{
     top: 160px;
@@ -314,8 +315,8 @@ main .content {
 	display: none;
 }
 
-#fenetre-titre h1{
-	margin-bottom: 0;
+#fenetre-titre h1, #author{
+	display: none;
 }
 
 #fenetre-titre .content {
@@ -491,7 +492,7 @@ main figcaption{
         url(../img/Handler2.svg);
     background-position: top center, bottom center, center;
     background-repeat: no-repeat, no-repeat, repeat-y;
-    background-size: 100% auto;   /* chaque image prend la largeur de la barre, sans être déformée */
+    background-size: 100% auto;
     border: none;
     outline: none;
     border-radius: 0;
@@ -505,7 +506,7 @@ main figcaption{
         url(../img/HandlerHover2.svg);
     background-position: top center, bottom center, center;
     background-repeat: no-repeat, no-repeat, repeat-y;
-    background-size: 100% auto;   /* chaque image prend la largeur de la barre, sans être déformée */
+    background-size: 100% auto;
     border: none;
     outline: none;
     border-radius: 0;
@@ -519,7 +520,7 @@ main figcaption{
         url(../img/HandlerPressed2.svg);
     background-position: top center, bottom center, center;
     background-repeat: no-repeat, no-repeat, repeat-y;
-    background-size: 100% auto;   /* chaque image prend la largeur de la barre, sans être déformée */
+    background-size: 100% auto;
     border: none;
     outline: none;
     border-radius: 0;
